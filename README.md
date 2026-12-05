@@ -54,6 +54,13 @@
 
 ---
 
-## 三、开源协议与致谢
+## 三、内置免费订阅来源与致谢
 
-本项目基于 [FlClash](https://github.com/chen08209/FlClash) 二次定制，遵循原项目的 **[GPL-3.0 License](LICENSE)** 开源协议，完整保留原作者版权与许可条款。
+本项目内置的公共免费节点自动拉取自以下开源 GitHub 仓库（通过国内镜像加速访问）：
+
+- **主订阅源**：[peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)（`list.meta.yml`，定时自动测速更新）
+- **备用订阅源**：[free-nodes/clashfree](https://github.com/free-nodes/clashfree)（`clash.yml`，每日自动更新）
+
+客户端与内核致谢：
+- 基于 [chen08209/FlClash](https://github.com/chen08209/FlClash) 二次定制，内核基于 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo)。
+- 本项目严格遵循原项目的 **[GPL-3.0 License](LICENSE)** 开源协议，完整保留原作者版权与许可条款。
