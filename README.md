@@ -10,7 +10,7 @@
 
 ## 一、快速下载
 
-> 版本入口：[👉 点击前往 Releases 下载最新安装包](https://github.com/KarlDuncan/FreeProxyBackup/releases/latest) ｜ [查看全部版本标签 (Tags)](https://github.com/KarlDuncan/FreeProxyBackup/tags)
+> 当前最新版本：**[v1.0.1（点击跳转 Release 下载页）](https://github.com/KarlDuncan/FreeProxyBackup/releases/tag/v1.0.1)** ｜ [始终跳转最新版 (Latest)](https://github.com/KarlDuncan/FreeProxyBackup/releases/latest) ｜ [查看全部版本标签 (Tags)](https://github.com/KarlDuncan/FreeProxyBackup/tags) ｜ [更新日志](CHANGELOG.md)
 
 | 平台 | 官方下载（GitHub） | 国内高速直链（免代理） |
 |---|---|---|
