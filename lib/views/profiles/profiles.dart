@@ -38,6 +38,35 @@ class ProfilesView extends ConsumerStatefulWidget {
 
 class _ProfilesViewState extends ConsumerState<ProfilesView> {
   bool _isUpdating = false;
+  bool _isDiscovering = false;
+
+  Future<void> _discoverFreeProfiles() async {
+    if (_isDiscovering) return;
+    _isDiscovering = true;
+    try {
+      final result = await globalState.loadingRun(
+        tag: LoadingTag.profiles,
+        () => ref
+            .read(profilesActionProvider.notifier)
+            .discoverAndImportFreeProfiles(),
+        title: '正在搜索并导入 GitHub 免费机场...',
+      );
+      if (!mounted || result == null) return;
+      unawaited(
+        dialogs.showMessage(
+          title: '自动搜索免费机场完成',
+          message: TextSpan(
+            text:
+                '新增导入 ${result.imported} 个，更新 ${result.updated} 个'
+                '${result.failed > 0 ? '，${result.failed} 个源暂不可用已跳过' : ''}。\n'
+                '请切到对应配置并在「代理」页测速选择绿色低延迟节点。',
+          ),
+        ),
+      );
+    } finally {
+      _isDiscovering = false;
+    }
+  }
 
   Future<void> _updateProfiles(List<Profile> profiles) async {
     if (_isUpdating == true) {
@@ -66,29 +95,34 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
   }
 
   List<IconButtonData> _buildActions(List<Profile> profiles) {
-    return profiles.isNotEmpty
-        ? [
-            IconButtonData(
-              glyph: AppGlyphs.sync,
-              onPressed: () {
-                _updateProfiles(profiles);
+    return [
+      IconButtonData(
+        glyph: AppGlyphs.radar,
+        onPressed: _discoverFreeProfiles,
+        tooltip: '自动搜 GitHub 免费机场并导入',
+      ),
+      if (profiles.isNotEmpty) ...[
+        IconButtonData(
+          glyph: AppGlyphs.sync,
+          onPressed: () {
+            _updateProfiles(profiles);
+          },
+          tooltip: context.appLocalizations.update,
+        ),
+        IconButtonData(
+          glyph: AppGlyphs.sort,
+          onPressed: () {
+            showNestedSheet(
+              context,
+              builder: (_) {
+                return ReorderableProfilesSheet(profiles: profiles);
               },
-              tooltip: context.appLocalizations.update,
-            ),
-            IconButtonData(
-              glyph: AppGlyphs.sort,
-              onPressed: () {
-                showNestedSheet(
-                  context,
-                  builder: (_) {
-                    return ReorderableProfilesSheet(profiles: profiles);
-                  },
-                );
-              },
-              tooltip: context.appLocalizations.profilesSort,
-            ),
-          ]
-        : [];
+            );
+          },
+          tooltip: context.appLocalizations.profilesSort,
+        ),
+      ],
+    ];
   }
 
   @override

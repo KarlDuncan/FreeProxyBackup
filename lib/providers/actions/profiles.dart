@@ -418,6 +418,142 @@ class ProfilesAction extends _$ProfilesAction {
     );
   }
 
+  /// 精选 10 个实测每日更新的 GitHub 免费开源 Clash 仓库（均为固定订阅路径）。
+  static const freeAirportCatalog = [
+    (label: '免费·ermaozi', repo: 'ermaozi/get_subscribe', branch: 'main', path: 'subscribe/clash.yml'),
+    (label: '免费·NoMoreWalls', repo: 'peasoft/NoMoreWalls', branch: 'master', path: 'list.meta.yml'),
+    (label: '免费·Barabama', repo: 'Barabama/FreeNodes', branch: 'main', path: 'nodes/clashmeta.yaml'),
+    (label: '免费·proxypool', repo: 'snakem982/proxypool', branch: 'main', path: 'source/clash-meta-2.yaml'),
+    (label: '免费·Au1rxx', repo: 'Au1rxx/free-vpn-subscriptions', branch: 'main', path: 'output/all-verified/clash-0001.yaml'),
+    (label: '免费·mfuu', repo: 'mfuu/FreeProxies', branch: 'master', path: 'sub.yaml'),
+    (label: '免费·sunmiao', repo: 'sunmiao4458/free-proxy-airport', branch: 'main', path: 'docs/clash.yaml'),
+    (label: '免费·FreeSubsCheck', repo: 'kooker/FreeSubsCheck', branch: 'main', path: 'all.yaml'),
+    (label: '免费·zhuhaiuk', repo: 'zhuhaiuk/free-nodes', branch: 'main', path: 'clash_config.yaml'),
+    (label: '免费·xyfqzy', repo: 'xyfqzy/free-nodes', branch: 'main', path: 'docs/subscriptions/clash.yaml'),
+  ];
+
+  static List<String> _mirrorUrlsFor(String repo, String branch, String path) {
+    final raw = 'https://raw.githubusercontent.com/$repo/$branch/$path';
+    return [
+      'https://fastly.jsdelivr.net/gh/$repo@$branch/$path',
+      'https://ghfast.top/$raw',
+      'https://gh-proxy.com/$raw',
+    ];
+  }
+
+  /// 在线搜索近 3 天在 GitHub 有推送更新的高星 Clash 仓库，作为内置 10 源的动态补充。
+  Future<List<({String label, String repo, String branch, String path})>>
+      _searchActiveGitHubSources(Set<String> knownRepos) async {
+    final results = <({String label, String repo, String branch, String path})>[];
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 5);
+    try {
+      final since = DateTime.now()
+          .subtract(const Duration(days: 3))
+          .toIso8601String()
+          .substring(0, 10);
+      final uri = Uri.parse(
+        'https://api.github.com/search/repositories'
+        '?q=clash+free+nodes+pushed:%3E$since&sort=stars&order=desc&per_page=8',
+      );
+      final req = await client.getUrl(uri).timeout(const Duration(seconds: 5));
+      req.headers.set(HttpHeaders.userAgentHeader, 'FreeProxyBackup/1.1');
+      final resp = await req.close().timeout(const Duration(seconds: 5));
+      if (resp.statusCode != 200) return results;
+      final body = await resp.transform(utf8.decoder).join();
+      final decoded = jsonDecode(body);
+      if (decoded is! Map<String, dynamic>) return results;
+      final items = decoded['items'];
+      if (items is! List) return results;
+      for (final item in items) {
+        if (item is! Map<String, dynamic>) continue;
+        final fullName = item['full_name'] as String?;
+        final branch = item['default_branch'] as String? ?? 'main';
+        if (fullName == null || knownRepos.contains(fullName.toLowerCase())) {
+          continue;
+        }
+        final shortName = fullName.split('/').first;
+        for (final guess in const ['clash.yaml', 'clash.yml', 'sub.yaml']) {
+          results.add((
+            label: '免费·$shortName',
+            repo: fullName,
+            branch: branch,
+            path: guess,
+          ));
+        }
+      }
+    } catch (e) {
+      commonPrint.log(
+        'GitHub live search skipped: ${compactError(e)}',
+        logLevel: LogLevel.info,
+      );
+    } finally {
+      client.close(force: true);
+    }
+    return results;
+  }
+
+  /// 一键自动搜索 GitHub 活跃免费 Clash 机场并校验导入（双端共用）。
+  Future<({int imported, int updated, int failed})>
+      discoverAndImportFreeProfiles() async {
+    final knownRepos = {
+      for (final item in freeAirportCatalog) item.repo.toLowerCase(),
+    };
+    final dynamicSources = await _searchActiveGitHubSources(knownRepos);
+    final allSources = [...freeAirportCatalog, ...dynamicSources];
+
+    int imported = 0;
+    int updated = 0;
+    int failed = 0;
+    final succeededRepos = <String>{};
+
+    for (final src in allSources) {
+      final repoKey = src.repo.toLowerCase();
+      if (succeededRepos.contains(repoKey)) continue;
+
+      final existing = ref
+          .read(profilesProvider)
+          .where((p) => p.label == src.label)
+          .firstOrNull;
+      final candidates = _mirrorUrlsFor(src.repo, src.branch, src.path);
+      bool ok = false;
+
+      for (final url in candidates) {
+        try {
+          if (existing == null) {
+            final profile = await _download(
+              Profile.normal(label: src.label, url: url),
+            );
+            putProfile(profile);
+            imported++;
+          } else {
+            final fresh = await _download(existing.copyWith(url: url));
+            final latest = ref.read(profilesProvider).getProfile(existing.id);
+            if (latest != null) {
+              ref.read(profilesProvider.notifier).put(
+                latest.copyWith(
+                  url: url,
+                  subscriptionInfo: fresh.subscriptionInfo,
+                  lastUpdateDate: fresh.lastUpdateDate,
+                ),
+              );
+              updated++;
+            }
+          }
+          succeededRepos.add(repoKey);
+          ok = true;
+          break;
+        } catch (_) {
+          // 当前镜像失败，自动尝试下一个镜像
+        }
+      }
+      if (!ok && knownRepos.contains(repoKey)) {
+        failed++;
+      }
+    }
+
+    return (imported: imported, updated: updated, failed: failed);
+  }
+
   /// 内置免费订阅的名称与国内可直连的镜像地址（按优先级排列）。
   static const freeProfileLabel = '免费备用';
   static const freeProfileUrls = [
