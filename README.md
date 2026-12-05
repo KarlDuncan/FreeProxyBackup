@@ -1,6 +1,6 @@
 # 免费备用代理
 
-[![最新版本 v1.1.0](https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v1.1.0-16a34a)](https://github.com/KarlDuncan/FreeProxyBackup/releases/tag/v1.1.0)
+[![最新版本 v1.2.0](https://img.shields.io/badge/%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-v1.2.0-3b82f6)](https://github.com/KarlDuncan/FreeProxyBackup/releases/tag/v1.2.0)
 [![开源协议](https://img.shields.io/github/license/KarlDuncan/FreeProxyBackup?label=%E5%8D%8F%E8%AE%AE)](LICENSE)
 
 基于开源项目 [FlClash](https://github.com/chen08209/FlClash)（Clash.Meta / Mihomo 内核，GPL-3.0）定制的跨平台代理客户端，支持 **Windows** 与 **Android** 双端。
@@ -9,12 +9,12 @@
 
 ## 一、快速下载
 
-> 最新版本：**[免费备用代理 v1.1.0（点击跳转下载页）](https://github.com/KarlDuncan/FreeProxyBackup/releases/tag/v1.1.0)**
+> 最新版本：**[免费备用代理 v1.2.0（点击跳转下载页）](https://github.com/KarlDuncan/FreeProxyBackup/releases/tag/v1.2.0)**
 
 | 平台 | 官方下载（GitHub） | 国内高速直链（免代理） |
 |---|---|---|
-| **Android 手机**（arm64） | [APK 官方直链](https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.1.0/FreeProxyBackup-v1.1.0-android-arm64.apk) | [国内线路 1](https://ghfast.top/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.1.0/FreeProxyBackup-v1.1.0-android-arm64.apk) ｜ [国内线路 2](https://gh-proxy.com/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.1.0/FreeProxyBackup-v1.1.0-android-arm64.apk) |
-| **Windows 电脑**（绿色版） | [ZIP 官方直链](https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.1.0/FreeProxyBackup-v1.1.0-windows-x64.zip) | [国内线路 1](https://ghfast.top/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.1.0/FreeProxyBackup-v1.1.0-windows-x64.zip) ｜ [国内线路 2](https://gh-proxy.com/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.1.0/FreeProxyBackup-v1.1.0-windows-x64.zip) |
+| **Android 手机**（arm64） | [APK 官方直链](https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.2.0/FreeProxyBackup-v1.2.0-android-arm64.apk) | [国内线路 1](https://ghfast.top/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.2.0/FreeProxyBackup-v1.2.0-android-arm64.apk) ｜ [国内线路 2](https://gh-proxy.com/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.2.0/FreeProxyBackup-v1.2.0-android-arm64.apk) |
+| **Windows 电脑**（绿色版） | [ZIP 官方直链](https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.2.0/FreeProxyBackup-v1.2.0-windows-x64.zip) | [国内线路 1](https://ghfast.top/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.2.0/FreeProxyBackup-v1.2.0-windows-x64.zip) ｜ [国内线路 2](https://gh-proxy.com/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.2.0/FreeProxyBackup-v1.2.0-windows-x64.zip) |
 
 ---
 
@@ -71,3 +71,4 @@
 客户端与内核致谢：
 - 基于 [chen08209/FlClash](https://github.com/chen08209/FlClash) 二次定制，内核基于 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo)。
 - 本项目严格遵循原项目的 **[GPL-3.0 License](LICENSE)** 开源协议，完整保留原作者版权与许可条款。
+- 界面内装饰立绘/头像素材（Velina Airgid、艾莲·乔）版权归米哈游《绝区零》所有，仅作个人学习交流使用。

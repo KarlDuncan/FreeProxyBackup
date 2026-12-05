@@ -9,6 +9,7 @@ import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/profiles/custom/custom.dart';
 import 'package:fl_clash/views/profiles/extend/extend.dart';
+import 'package:fl_clash/widgets/anime_banner.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -42,7 +43,7 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
 
   Future<void> _discoverFreeProfiles() async {
     if (_isDiscovering) return;
-    _isDiscovering = true;
+    setState(() => _isDiscovering = true);
     try {
       final result = await globalState.loadingRun(
         tag: LoadingTag.profiles,
@@ -64,7 +65,11 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
         ),
       );
     } finally {
-      _isDiscovering = false;
+      if (mounted) {
+        setState(() => _isDiscovering = false);
+      } else {
+        _isDiscovering = false;
+      }
     }
   }
 
@@ -149,27 +154,46 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
                     ),
                   ),
                 ],
-          body: NullStatusSwitcher(
-            isEmpty: state.profiles.isEmpty,
-            nullStatus: NullStatus(
-              label: appLocalizations.nullTip(appLocalizations.profiles),
-              description: appLocalizations.nullProfileDesc,
-              illustration: NullStatusIllustration.profile,
-              action: AddProfileMenu(
-                builder: (open) => TonalButton(
-                  size: TonalButtonSize.bar,
-                  glyph: AppGlyphs.addCircle,
-                  label: appLocalizations.addProfile,
-                  onPressed: open,
+          body: Column(
+            children: [
+              if (!picker)
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    context.contentTopPadding,
+                    16,
+                    8,
+                  ),
+                  child: EllenDiscoverCard(
+                    isBusy: _isDiscovering,
+                    onDiscover: _discoverFreeProfiles,
+                  ),
+                ),
+              Expanded(
+                child: NullStatusSwitcher(
+                  isEmpty: state.profiles.isEmpty,
+                  nullStatus: NullStatus(
+                    label: appLocalizations.nullTip(appLocalizations.profiles),
+                    description: appLocalizations.nullProfileDesc,
+                    illustration: NullStatusIllustration.profile,
+                    action: AddProfileMenu(
+                      builder: (open) => TonalButton(
+                        size: TonalButtonSize.bar,
+                        glyph: AppGlyphs.addCircle,
+                        label: appLocalizations.addProfile,
+                        onPressed: open,
+                      ),
+                    ),
+                  ),
+                  child: _ProfilesGrid(
+                    profiles: state.profiles,
+                    currentProfileId: state.currentProfileId,
+                    spacing: spacing,
+                    revealsSelected: !picker,
+                  ),
                 ),
               ),
-            ),
-            child: _ProfilesGrid(
-              profiles: state.profiles,
-              currentProfileId: state.currentProfileId,
-              spacing: spacing,
-              revealsSelected: !picker,
-            ),
+            ],
           ),
         );
       },

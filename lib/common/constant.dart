@@ -180,7 +180,8 @@ const proxiesListStoreKey = PageStorageKey<String>('proxies_list');
 const toolsStoreKey = PageStorageKey<String>('tools');
 const profilesStoreKey = PageStorageKey<String>('profiles');
 
-const defaultPrimaryColor = 0xFF007AFF;
+// 默认主题色：星海电光蓝
+const defaultPrimaryColor = 0xFF3B82F6;
 
 const maxLogsLength = 5000;
 const maxRequestsLength = 2000;
@@ -190,17 +191,18 @@ const pausedMaxDnsQueriesLength = maxDnsQueriesLength * 2;
 
 const trafficSampleLength = 30;
 
-// iOS 27's system colors but the deeper blue of earlier iOS, in the order of the
-// macOS accent colors.
+// 10 套精选主题色（支持在外观设置中自由切换，界面渐变会自动联动）
 const defaultPrimaryColors = [
-  defaultPrimaryColor,
-  0xFFCB30E0,
-  0xFFFF2D55,
-  0xFFFF383C,
-  0xFFFF8D28,
-  0xFFFFCC00,
-  0xFF34C759,
-  0xFF8E8E93,
+  defaultPrimaryColor, // 星海电光蓝
+  0xFF6366F1, // 靛蓝星紫
+  0xFFA855F7, // 赛博霓虹紫
+  0xFFEC4899, // 樱花初恋粉
+  0xFF14B8A6, // 初音薄荷青
+  0xFF10B981, // 极光翡翠绿
+  0xFF0EA5E9, // 晴空天青蓝
+  0xFFF97316, // 落日蜜桃橘
+  0xFFF59E0B, // 暗夜琥珀金
+  0xFFEF4444, // 绯红炽焰红
 ];
 
 const scriptTemplate = '''

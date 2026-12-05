@@ -4,6 +4,7 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
+import 'package:fl_clash/widgets/anime_banner.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/rendering.dart';
@@ -188,6 +189,7 @@ class _DesktopDashboard extends StatelessWidget {
           (half, const ConnectionStatsCard()),
           (half, const ProxyGroupsSummaryCard()),
         ]);
+        final bannerHeight = (compact ? 132 : 148) * scale;
         if (columns == 2) {
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -195,6 +197,10 @@ class _DesktopDashboard extends StatelessWidget {
             child: Column(
               spacing: gap,
               children: [
+                sized(
+                  bannerHeight,
+                  const RepaintBoundary(child: VelinaDashboardBanner()),
+                ),
                 sized(
                   topHeight,
                   const RepaintBoundary(child: CurrentOutboundCard()),
@@ -226,6 +232,12 @@ class _DesktopDashboard extends StatelessWidget {
         }
         final rows = [
           sized(
+            bannerHeight,
+            row([
+              (4, VelinaDashboardBanner(height: bannerHeight)),
+            ]),
+          ),
+          sized(
             topHeight,
             row(const [
               (2, CurrentOutboundCard()),
@@ -254,10 +266,11 @@ class _DesktopDashboard extends StatelessWidget {
         ];
         final rowsHeight =
             padding.vertical +
+            bannerHeight +
             topHeight +
             controlHeight +
             middleHeight +
-            gap * 3;
+            gap * 4;
         final tablesFit = constraints.maxHeight >= rowsHeight + tablesHeight;
         final fills = constraints.maxHeight >= rowsHeight + summaryHeight;
         return SingleChildScrollView(
@@ -360,6 +373,9 @@ class _MobileDashboard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: gap,
                   children: [
+                    const RepaintBoundary(
+                      child: VelinaDashboardBanner(height: 142),
+                    ),
                     for (final widget in widgets)
                       _OnScreen(
                         child: RepaintBoundary(
