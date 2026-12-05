@@ -1,17 +1,21 @@
 # 免费备用代理
 
+[![最新版本](https://img.shields.io/github/v/release/KarlDuncan/FreeProxyBackup?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=16a34a)](https://github.com/KarlDuncan/FreeProxyBackup/releases/latest)
+[![所有版本](https://img.shields.io/github/v/tag/KarlDuncan/FreeProxyBackup?label=%E7%89%88%E6%9C%AC%E6%A0%87%E7%AD%BE&color=2563eb)](https://github.com/KarlDuncan/FreeProxyBackup/tags)
+[![开源协议](https://img.shields.io/github/license/KarlDuncan/FreeProxyBackup?label=%E5%8D%8F%E8%AE%AE)](LICENSE)
+
 基于开源项目 [FlClash](https://github.com/chen08209/FlClash)（Clash.Meta / Mihomo 内核，GPL-3.0）定制的跨平台代理客户端，支持 **Windows** 与 **Android** 双端。
 
 ---
 
 ## 一、快速下载
 
-前往本仓库 **[Releases](https://github.com/KarlDuncan/FreeProxyBackup/releases)** 下载最新版本：
+> 版本入口：[👉 点击前往 Releases 下载最新安装包](https://github.com/KarlDuncan/FreeProxyBackup/releases/latest) ｜ [查看全部版本标签 (Tags)](https://github.com/KarlDuncan/FreeProxyBackup/tags)
 
-| 平台 | 文件名 | 使用方式 |
+| 平台 | 官方下载（GitHub） | 国内高速直链（免代理） |
 |---|---|---|
-| **Android 手机** | `免费备用代理-android-arm64.apk` | 下载到手机直接安装，打开后自动导入节点 |
-| **Windows 电脑** | `免费备用代理-windows-x64.zip` | 解压到任意文件夹，双击运行 `FlClash.exe` |
+| **Android 手机**（arm64） | [APK 官方直链](https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-android-arm64.apk) | [国内线路 1](https://ghfast.top/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-android-arm64.apk) ｜ [国内线路 2](https://gh-proxy.com/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-android-arm64.apk) |
+| **Windows 电脑**（绿色版） | [ZIP 官方直链](https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-windows-x64.zip) | [国内线路 1](https://ghfast.top/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-windows-x64.zip) ｜ [国内线路 2](https://gh-proxy.com/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-windows-x64.zip) |
 
 ---
 
@@ -50,28 +54,6 @@
 
 ---
 
-## 三、版本管理规范
-
-本项目采用 **语义化版本号（SemVer）**：`v主版本.次版本.修订号`（如 `v1.0.0`、`v1.0.1`、`v1.1.0`）。
-
-- **`main` 分支**：始终保持可编译、可发布的稳定代码。
-- **版本记录**：每次发版在 [CHANGELOG.md](CHANGELOG.md) 中记录改动内容。
-- **Tag 与 Release 一一对应**：每次正式发布都会打 `vX.Y.Z` Git 标签，并在 GitHub Releases 附带编译好的 Android `.apk` 与 Windows `.zip`。
-
-### 后续更新发版步骤（VS Code 终端）
-1. 修改代码后，重新编译：
-   ```powershell
-   flutter build apk --release --target-platform android-arm64
-   flutter build windows --release
-   ```
-2. 更新 `CHANGELOG.md` 记录本次改动。
-3. 运行一键发版脚本（自动提交、打标签、推送并发布 GitHub Release）：
-   ```powershell
-   .\scripts\publish-release.ps1 -Version v1.0.1 -Notes "修复了 xxx / 新增 xxx"
-   ```
-
----
-
-## 四、开源协议与致谢
+## 三、开源协议与致谢
 
 本项目基于 [FlClash](https://github.com/chen08209/FlClash) 二次定制，遵循原项目的 **[GPL-3.0 License](LICENSE)** 开源协议，完整保留原作者版权与许可条款。
