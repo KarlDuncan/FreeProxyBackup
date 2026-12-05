@@ -429,13 +429,18 @@ class ProfilesAction extends _$ProfilesAction {
     'https://ghfast.top/https://raw.githubusercontent.com/free-nodes/clashfree/main/clash.yml',
   ];
 
-  /// 启动时调用：没有“免费备用”配置就自动导入，有就刷新一次；
-  /// 当前镜像拉取失败时依次换下一个镜像，全部失败则保留旧配置。
+  /// 启动时调用：没有“免费备用”配置就自动导入，有且距上次更新超过 1 小时则刷新一次；
+  /// 当前镜像拉取失败时依次换下一个镜像，全部失败则保留旧配置不变。
   Future<void> ensureFreeProfile() async {
     final existing = ref
         .read(profilesProvider)
         .where((profile) => profile.label == freeProfileLabel)
         .firstOrNull;
+    if (existing?.lastUpdateDate != null &&
+        DateTime.now().difference(existing!.lastUpdateDate!) <
+            const Duration(hours: 1)) {
+      return;
+    }
     final index = existing == null ? -1 : freeProfileUrls.indexOf(existing.url);
     final start = index < 0 ? 0 : index;
     for (var i = 0; i < freeProfileUrls.length; i++) {
@@ -447,7 +452,21 @@ class ProfilesAction extends _$ProfilesAction {
           );
           putProfile(profile);
         } else {
-          await updateProfile(existing.copyWith(url: url));
+          final updated = await _download(existing.copyWith(url: url));
+          final latest = ref.read(profilesProvider).getProfile(existing.id);
+          if (latest == null) return;
+          ref.read(profilesProvider.notifier).put(
+            latest.copyWith(
+              url: url,
+              subscriptionInfo: updated.subscriptionInfo,
+              lastUpdateDate: updated.lastUpdateDate,
+            ),
+          );
+          if (existing.id == ref.read(currentProfileIdProvider)) {
+            ref
+                .read(setupActionProvider.notifier)
+                .applyProfileDebounce(silence: true);
+          }
         }
         return;
       } catch (e) {

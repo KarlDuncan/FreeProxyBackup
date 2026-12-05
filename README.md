@@ -14,8 +14,8 @@
 
 | 平台 | 官方下载（GitHub） | 国内高速直链（免代理） |
 |---|---|---|
-| **Android 手机**（arm64） | [APK 官方直链](https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-android-arm64.apk) | [国内线路 1](https://ghfast.top/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-android-arm64.apk) ｜ [国内线路 2](https://gh-proxy.com/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-android-arm64.apk) |
-| **Windows 电脑**（绿色版） | [ZIP 官方直链](https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-windows-x64.zip) | [国内线路 1](https://ghfast.top/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-windows-x64.zip) ｜ [国内线路 2](https://gh-proxy.com/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.0/FreeProxyBackup-v1.0.0-windows-x64.zip) |
+| **Android 手机**（arm64） | [APK 官方直链](https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.1/FreeProxyBackup-v1.0.1-android-arm64.apk) | [国内线路 1](https://ghfast.top/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.1/FreeProxyBackup-v1.0.1-android-arm64.apk) ｜ [国内线路 2](https://gh-proxy.com/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.1/FreeProxyBackup-v1.0.1-android-arm64.apk) |
+| **Windows 电脑**（绿色版） | [ZIP 官方直链](https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.1/FreeProxyBackup-v1.0.1-windows-x64.zip) | [国内线路 1](https://ghfast.top/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.1/FreeProxyBackup-v1.0.1-windows-x64.zip) ｜ [国内线路 2](https://gh-proxy.com/https://github.com/KarlDuncan/FreeProxyBackup/releases/download/v1.0.1/FreeProxyBackup-v1.0.1-windows-x64.zip) |
 
 ---
 

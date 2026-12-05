@@ -2,6 +2,14 @@
 
 本项目遵循 [语义化版本规范](https://semver.org/lang/zh-CN/)。
 
+## [v1.0.1] - 2026-12-05
+
+### 修复与优化
+- 修复部分环境下 Windows 绿色版缺少 `FlClashCore.exe` 导致内核无法启动的问题，并实测验证 `FlClash` + `FlClashCore` 双进程启动正常。
+- 禁用上游 `FlClash` 自动更新检查（`autoCheckUpdate`），避免国内网络弹窗报错或提示覆盖定制版。
+- 优化内置免费订阅自动刷新逻辑：1 小时内不重复拉取，且下载校验通过后再写回订阅 URL，防止失效镜像污染配置。
+- 修复 Windows 跨盘构建 Android APK 时的 Kotlin 增量缓存锁文件报错（`kotlin.incremental=false`）。
+
 ## [v1.0.0] - 2026-12-05
 
 ### 新增
